@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Akademia Saksofonu Tomka Grabskiego — lekcje gry na saksofonie w Warszawie</title>
+    <meta name="description" content="Lekcje gry na saksofonie dla dzieci, młodzieży i dorosłych. Warszawa: Bemowo i Ursynów, także online. Pierwsza lekcja jest bezpłatna." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Akademia Saksofonu Tomka Grabskiego" />
+    <meta property="og:description" content="Lekcje gry na saksofonie dla każdego. Pierwsza lekcja jest bezpłatna." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Przejdź do treści</a>
+
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="part-labels" data-part-labels aria-hidden="true">
+      <span data-anchor="mouthpiece">Ustnik</span>
+      <span data-anchor="ligature">Maszynka</span>
+      <span data-anchor="reed">Stroik</span>
+      <span data-anchor="neck">Esek</span>
+      <span data-anchor="keys">Klapy</span>
+      <span data-anchor="bell">Czara</span>
+    </div>
+    <p class="sr-only" aria-live="polite" data-live></p>
+
+    <!-- the door -->
+    <div class="gate" data-gate role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc">
+      <div class="gate__inner">
+        <p class="gate__mark">Akademia Saksofonu Tomka Grabskiego</p>
+        <h2 class="gate__title" id="gate-title">Po godzinach</h2>
+        <p class="gate__desc" id="gate-desc">Na tej stronie można grać. Saksofon i sekcja rytmiczna brzmią na żywo, w Twojej przeglądarce.</p>
+        <div class="gate__load" aria-hidden="true"><span data-load-bar></span></div>
+        <div class="gate__actions">
+          <button class="cta" type="button" data-enter="sound">Wejdź z dźwiękiem</button>
+          <button class="ghost" type="button" data-enter="silent">Wejdź bez dźwięku</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="bar" data-bar>
+      <a class="mark" href="#scena" aria-label="Akademia Saksofonu Tomka Grabskiego, początek strony">
+        <span class="mark__a">Akademia Saksofonu</span>
+        <span class="mark__b">Tomka Grabskiego</span>
+      </a>
+      <nav class="bar__nav" aria-label="Główna">
+        <button class="sound" type="button" data-sound aria-pressed="false">
+          <span class="sound__icon" data-sound-icon aria-hidden="true"></span>
+          <span class="sound__label" data-sound-label>Dźwięk wyłączony</span>
+        </button>
+        <span class="clock" aria-hidden="true"><span data-clock>20:00</span></span>
+        <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="setlista">Setlista</button>
+        <a class="cta cta--small" href="#lekcja-probna" data-magnetic>Bezpłatna lekcja</a>
+      </nav>
+    </header>
+
+    <div class="setlist" id="setlista" data-setlist role="dialog" aria-modal="true" aria-labelledby="setlist-title" hidden>
+      <div class="setlist__inner">
+        <div class="setlist__head">
+          <h2 class="setlist__title" id="setlist-title">Setlista na dziś</h2>
+          <button class="ghost ghost--icon" type="button" data-menu-close><span data-icon="x" aria-hidden="true"></span>Zamknij</button>
+        </div>
+        <ol class="setlist__list">
+          <li><a href="#scena"><time>20:00</time><span>Scena</span></a></li>
+          <li><a href="#pierwsze-dzwieki"><time>20:40</time><span>Trzy pierwsze dźwięki</span></a></li>
+          <li><a href="#jak-zaczac"><time>21:10</time><span>Jak zacząć</span></a></li>
+          <li><a href="#dlaczego-my"><time>21:55</time><span>Dwanaście powodów</span></a></li>
+          <li><a href="#metoda"><time>22:30</time><span>Metoda</span></a></li>
+          <li><a href="#sklad"><time>23:05</time><span>Skład</span></a></li>
+          <li><a href="#improwizacja"><time>23:45</time><span>Improwizacja</span></a></li>
+          <li><a href="#instrument"><time>00:20</time><span>Instrument</span></a></li>
+          <li><a href="#cennik"><time>00:55</time><span>Cennik i adresy</span></a></li>
+          <li><a href="#pytania"><time>01:20</time><span>Pytania z sali</span></a></li>
+          <li><a href="#lekcja-probna"><time>01:45</time><span>Bezpłatna lekcja próbna</span></a></li>
+        </ol>
+      </div>
+    </div>
+
+
+    <main id="main">
+      <!-- ============ SCENA ============ -->
+      <section class="hero" id="scena" data-shot="hero" data-interactive aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title" data-count-in>Lekcje gry na saksofonie dla każdego</h1>
+          <p class="hero__lead">Nigdy nie jest za późno, żeby zacząć, bez względu na wiek i doświadczenie. Pierwsza lekcja jest bezpłatna.</p>
+          <div class="hero__actions">
+            <a class="cta" href="#lekcja-probna" data-magnetic>Umów bezpłatną lekcję</a>
+            <button class="ghost" type="button" data-play-lick>Posłuchaj saksofonu</button>
+          </div>
+        </div>
+        <p class="hero__hint" data-hero-hint>Najedź na perłowe klapy i kliknij, żeby zagrać.</p>
+        <p class="hero__where">Warszawa, Bemowo i Ursynów.<br />Dla osób spoza Warszawy: online.</p>
+      </section>
+
+      <!-- ============ TRZY PIERWSZE DŹWIĘKI ============ -->
+      <section class="first" id="pierwsze-dzwieki" data-shot="first" data-interactive aria-labelledby="first-title">
+        <div class="first__copy">
+          <h2 class="h2" id="first-title">Trzy pierwsze dźwięki</h2>
+          <p class="lead">Na lekcji próbnej zagrasz je na prawdziwym saksofonie. Tutaj możesz ich posłuchać: przytrzymaj literę albo klawisz H, A lub G.</p>
+        </div>
+        <div class="first__play">
+          <div class="first__keys" role="group" aria-label="Dźwięki do zagrania">
+            <button class="note-key" type="button" data-note-key="B" data-midi="62" data-letter="h" aria-label="Zagraj H">
+              <span class="note-key__name" aria-hidden="true">H</span>
+              <span class="note-key__hint" aria-hidden="true">jeden palec</span>
+            </button>
+            <button class="note-key" type="button" data-note-key="A" data-midi="60" data-letter="a" aria-label="Zagraj A">
+              <span class="note-key__name" aria-hidden="true">A</span>
+              <span class="note-key__hint" aria-hidden="true">dwa palce</span>
+            </button>
+            <button class="note-key" type="button" data-note-key="G" data-midi="58" data-letter="g" aria-label="Zagraj G">
+              <span class="note-key__name" aria-hidden="true">G</span>
+              <span class="note-key__hint" aria-hidden="true">trzy palce</span>
+            </button>
+          </div>
+          <figure class="fingering" data-fingering>
+            <svg viewBox="0 0 120 420" role="img" aria-labelledby="fing-cap">
+              <line x1="60" y1="18" x2="60" y2="402" class="fingering__spine" />
+              <ellipse cx="60" cy="32" rx="14" ry="7" class="fingering__oct" />
+              <g class="fingering__lh">
+                <circle cx="60" cy="86" r="17" data-finger="1" />
+                <circle cx="60" cy="134" r="17" data-finger="2" />
+                <circle cx="60" cy="182" r="17" data-finger="3" />
+              </g>
+              <line x1="34" y1="222" x2="86" y2="222" class="fingering__split" />
+              <g class="fingering__rh">
+                <circle cx="60" cy="262" r="17" data-finger="4" />
+                <circle cx="60" cy="310" r="17" data-finger="5" />
+                <circle cx="60" cy="358" r="17" data-finger="6" />
+              </g>
+            </svg>
+            <figcaption id="fing-cap" data-fing-cap>Chwyt: lewa ręka u góry, prawa na dole. Zagraj dźwięk, żeby zobaczyć, które klapy zamknąć.</figcaption>
+          </figure>
+        </div>
+        <canvas class="scope" data-scope aria-hidden="true"></canvas>
+        <p class="fine">Dźwięki w zapisie dla saksofonu altowego. Alt brzmi o sekstę wielką niżej niż zapis, więc H słyszysz jako D.</p>
+      </section>
+
+      <!-- ============ JAK ZACZĄĆ ============ -->
+      <section class="steps" id="jak-zaczac" aria-labelledby="steps-title">
+        <div class="steps__head">
+          <h2 class="h2" id="steps-title">Jak zacząć</h2>
+          <p class="lead">Mamy plan, także dla Ciebie. Pierwszy krok zajmie Ci minutę.</p>
+        </div>
+        <ol class="steps__list">
+          <li class="step" data-shot="reed">
+            <p class="step__no">Krok pierwszy</p>
+            <h3 class="step__title">Telefon i stroik</h3>
+            <p>Zadzwoń pod <a class="link" href="tel:+48793230220">+48 793 230 220</a> i umów się na bezpłatną lekcję próbną. Przed lekcją kup stroik Vandoren do saksofonu altowego. Znajdziesz go w sklepach muzycznych, w granatowym opakowaniu.</p>
+            <fieldset class="reed-picker" data-reed-picker>
+              <legend>Jaka twardość stroika?</legend>
+              <div class="reed-picker__options">
+                <label><input type="radio" name="reed" value="1" /><span>Małe dzieci</span></label>
+                <label><input type="radio" name="reed" value="1,5" /><span>Dzieci od 12 do 16 lat</span></label>
+                <label><input type="radio" name="reed" value="2" checked /><span>Młodzież i dorośli</span></label>
+              </div>
+              <div class="reed-picker__out">
+                <svg class="reed" viewBox="0 0 120 520" aria-hidden="true" data-reed-svg>
+                  <defs>
+                    <linearGradient id="cane" x1="0" x2="1">
+                      <stop offset="0" stop-color="#a88a55" />
+                      <stop offset=".45" stop-color="#e2cb93" />
+                      <stop offset="1" stop-color="#9d7f4b" />
+                    </linearGradient>
+                    <linearGradient id="vamp" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#f2e3b8" stop-opacity=".95" />
+                      <stop offset="1" stop-color="#e2cb93" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M18 500 L18 150 Q18 40 60 18 Q102 40 102 150 L102 500 Z" fill="url(#cane)" />
+                  <path data-vamp d="M22 250 Q22 60 60 24 Q98 60 98 250 Q60 210 22 250 Z" fill="url(#vamp)" />
+                  <g class="reed__grain" stroke="#7d6237" stroke-opacity=".25">
+                    <line x1="34" y1="260" x2="34" y2="495" /><line x1="48" y1="250" x2="48" y2="495" /><line x1="62" y1="246" x2="62" y2="495" /><line x1="76" y1="250" x2="76" y2="495" /><line x1="90" y1="258" x2="90" y2="495" />
+                  </g>
+                </svg>
+                <output class="reed-picker__num" data-reed-out aria-live="polite">2</output>
+              </div>
+            </fieldset>
+            <p>Ze stroikiem i umówioną lekcją masz wszystko, czego potrzebujesz, żeby zacząć.</p>
+          </li>
+          <li class="step" data-shot="lesson">
+            <p class="step__no">Krok drugi</p>
+            <h3 class="step__title">Bezpłatna lekcja próbna</h3>
+            <ul class="ticks">
+              <li>Poznamy się i sprawdzimy, czy masz predyspozycje do saksofonu. Trzy minuty, nie będzie bolało.</li>
+              <li>Zagrasz pierwsze trzy dźwięki. Będzie wesoło.</li>
+              <li>Dowiesz się, jakiego sprzętu potrzebujesz, ile to kosztuje i jak wygląda nauka w Akademii.</li>
+              <li>Jeśli już grasz, ocenimy Twój poziom, porozmawiamy o oczekiwaniach i ułożymy plan dalszego rozwoju.</li>
+            </ul>
+          </li>
+          <li class="step" data-shot="decision">
+            <p class="step__no">Krok trzeci</p>
+            <h3 class="step__title">Decyzja</h3>
+            <p class="step__big">Już po tej jednej lekcji będziesz wiedzieć, czy naprawdę chcesz grać. Jeśli tak, jesteśmy gotowi, żeby Ci w tym pomóc.</p>
+            <a class="cta" href="#lekcja-probna" data-magnetic>Chcę spróbować</a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ DLACZEGO MY ============ -->
+      <section class="why" id="dlaczego-my" data-opaque data-shot="dark" aria-labelledby="why-title">
+        <div class="why__head">
+          <h2 class="h2" id="why-title">Dlaczego warto uczyć się z nami</h2>
+          <p class="lead">Dwanaście powodów na dwóch stronach jednej płyty. Wybierz utwór albo zakręć płytą.</p>
+        </div>
+        <div class="why__deck">
+          <div class="turntable" data-turntable>
+            <canvas class="turntable__record" data-record aria-hidden="true"></canvas>
+            <svg class="turntable__arm" data-arm viewBox="0 0 200 520" aria-hidden="true">
+              <circle cx="150" cy="50" r="34" class="arm__base" />
+              <circle cx="150" cy="50" r="14" class="arm__pivot" />
+              <path d="M150 50 L150 360 Q150 420 112 446" class="arm__tube" />
+              <rect x="88" y="436" width="40" height="58" rx="2" transform="rotate(32 108 465)" class="arm__head" />
+            </svg>
+          </div>
+          <div class="why__now" aria-live="polite" data-why-now>
+            <p class="why__no" data-why-no>00</p>
+            <p class="why__text" data-why-text>Naukę możesz zacząć i przerwać w dowolnym momencie.</p>
+          </div>
+          <div class="tracklist" data-tracklist>
+            <div class="side">
+              <h3 class="side__name">Strona A</h3>
+              <ol>
+                <li><button type="button" data-track="0" data-text="Naukę możesz zacząć i przerwać w dowolnym momencie."><span class="tr-no">00</span>Zaczynasz, kiedy chcesz</button></li>
+                <li><button type="button" data-track="1" data-text="Nie ma egzaminów wstępnych ani wpisowego. Każdy może spróbować, a zaczyna się od bezpłatnej lekcji próbnej."><span class="tr-no">01</span>Bez egzaminów i wpisowego</button></li>
+                <li><button type="button" data-track="2" data-text="Doradzimy i pomożemy w zakupie saksofonu oraz akcesoriów."><span class="tr-no">02</span>Pomoc przy zakupie</button></li>
+                <li><button type="button" data-track="3" data-text="Znamy się na uczeniu. Mamy wykształcenie, wiedzę, uprawnienia pedagogiczne i doświadczenie."><span class="tr-no">03</span>Znamy się na uczeniu</button></li>
+                <li><button type="button" data-track="4" data-text="Żadnych nudnych wykładów z teorii. Uczymy jej lekko, przy okazji, zawsze w związku z tym, co akurat grasz."><span class="tr-no">04</span>Teoria przy okazji</button></li>
+                <li><button type="button" data-track="5" data-text="Nie ma obowiązkowego chóru. W ogóle nie ma chóru. Jest tylko saksofon."><span class="tr-no">05</span>Tylko saksofon</button></li>
+              </ol>
+            </div>
+            <div class="side">
+              <h3 class="side__name">Strona B</h3>
+              <ol>
+                <li><button type="button" data-track="6" data-text="Masz wpływ na repertuar. Od gam nie uciekniesz, ale będziesz wiedzieć, po co i jak je ćwiczyć."><span class="tr-no">06</span>Twój repertuar</button></li>
+                <li><button type="button" data-track="7" data-text="Wystarczy jedna 60-minutowa lekcja w tygodniu. Resztę czasu zostaw na ćwiczenie w domu."><span class="tr-no">07</span>Godzina w tygodniu</button></li>
+                <li><button type="button" data-track="8" data-text="Nie wysyłamy uczniów na stresujące przesłuchania CEA. Nie jesteśmy w tym systemie i jesteśmy z tego dumni."><span class="tr-no">08</span>Bez przesłuchań CEA</button></li>
+                <li><button type="button" data-track="9" data-text="Dla chętnych przygotowujemy do egzaminów w brytyjskim systemie ABRSM. Nie ma obowiązku, są możliwości."><span class="tr-no">09</span>Egzaminy ABRSM</button></li>
+                <li><button type="button" data-track="10" data-text="Wystawiamy rachunki i faktury."><span class="tr-no">10</span>Rachunki i faktury</button></li>
+                <li><button type="button" data-track="11" data-text="Wygodne formy płatności i życiowe zasady współpracy."><span class="tr-no">11</span>Życiowe zasady</button></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ METODA ============ -->
+      <section class="method" id="metoda" data-light data-opaque data-shot="dark" aria-labelledby="method-title">
+        <div class="method__top">
+          <h2 class="method__quote" id="method-title">Metodą jest brak metody.</h2>
+          <div class="method__intro">
+            <p class="lead">Do każdego ucznia podchodzimy indywidualnie. Te same błędy mogą mieć różne przyczyny, więc każdy potrzebuje czegoś innego.</p>
+            <p>Najwięcej z siebie dajesz wtedy, gdy grasz muzykę, którą kochasz. Dlatego łączymy klasyczną technikę z improwizacją jazzową albo stylem, który Cię interesuje. Najważniejsza jest barwa: swobodny, piękny dźwięk to jądro muzyki.</p>
+          </div>
+        </div>
+        <div class="method__schools">
+          <div class="school">
+            <h3>Klasyka</h3>
+            <p>Wzorujemy się na francuskiej szkole saksofonowej.</p>
+          </div>
+          <div class="school">
+            <h3>Jazz i muzyka rozrywkowa</h3>
+            <p>Uczymy się od amerykańskich mistrzów saksofonu.</p>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="lesson__head">
+            <h3 class="h3" id="lesson-title">Jak wygląda lekcja</h3>
+            <p>Lekcja trwa 60 minut i zwykle ma trzy części, dopasowane do Twojego poziomu. Kliknij część, żeby jej posłuchać.</p>
+          </div>
+          <ol class="movements" aria-labelledby="lesson-title">
+            <li>
+              <button class="movement" type="button" data-demo="emisja">
+                <span class="movement__no" aria-hidden="true">I</span>
+                <span class="movement__title">Emisja</span>
+                <span class="movement__desc">Relaksacja, oddech, ćwiczenia na ustniku, długie dźwięki, wibracja i dynamika.</span>
+                <svg class="movement__wave" viewBox="0 0 300 60" aria-hidden="true"><path data-wave="emisja" d="" /></svg>
+              </button>
+            </li>
+            <li>
+              <button class="movement" type="button" data-demo="technika">
+                <span class="movement__no" aria-hidden="true">II</span>
+                <span class="movement__title">Technika</span>
+                <span class="movement__desc">Wprawki, gamy i skale, czytanie a vista, artykulacja.</span>
+                <svg class="movement__wave" viewBox="0 0 300 60" aria-hidden="true"><path data-wave="technika" d="" /></svg>
+              </button>
+            </li>
+            <li>
+              <button class="movement" type="button" data-demo="interpretacja">
+                <span class="movement__no" aria-hidden="true">III</span>
+                <span class="movement__title">Interpretacja</span>
+                <span class="movement__desc">Etiudy i utwory, analiza nagrań i formy, frazowanie w różnych stylach.</span>
+                <svg class="movement__wave" viewBox="0 0 300 60" aria-hidden="true"><path data-wave="interpretacja" d="" /></svg>
+              </button>
+            </li>
+          </ol>
+          <p class="lesson__after">Po każdej lekcji dostajesz plan pracy na następny tydzień i wiesz dokładnie, co ćwiczyć. Małe dzieci dostają go na papierze.</p>
+        </div>
+        <figure class="plate" data-plate-fig>
+          <img data-plate="bell" alt="Czara głosowa saksofonu z ręcznym grawerunkiem, zbliżenie w czerni i bieli" width="900" height="1125" />
+          <figcaption>Tablica I. Czara głosowa z grawerunkiem. Render modelu, który oglądasz na tej stronie.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ============ SKŁAD ============ -->
+      <section class="crew" id="sklad" data-opaque data-shot="dark" aria-labelledby="crew-title">
+        <h2 class="h2 crew__title" id="crew-title">Skład</h2>
+        <article class="person person--lead" aria-labelledby="p-tg">
+          <figure class="person__photo">
+            <img src="https://akademiasaksofonu.pl/images/portfolio/Grabski_akademia_saksofonu_bw.jpeg" alt="Portret Tomka Grabskiego" loading="lazy" decoding="async" data-photo />
+          </figure>
+          <div class="person__body">
+            <h3 class="person__name" id="p-tg">Tomek Grabski</h3>
+            <p class="person__role">Saksofonista, pianista, kompozytor i pedagog. Założyciel Akademii.</p>
+            <dl class="credits">
+              <div>
+                <dt>Wykształcenie</dt>
+                <dd>Akademia Muzyczna im. Fryderyka Chopina w Warszawie, z państwowymi uprawnieniami pedagogicznymi. Państwowe Konserwatorium im. Gabriela Pierné w Metz: złoty medal w klasie Huberta Pratiego.</dd>
+              </div>
+              <div>
+                <dt>Kursy mistrzowskie</dt>
+                <dd class="credits__bill">James Moody<br />Lee Konitz<br />Michael Leonard</dd>
+              </div>
+              <div>
+                <dt>Pedagogika</dt>
+                <dd>Wykładowca Akademii Muzycznej w Łodzi i wielu państwowych oraz prywatnych szkół muzycznych I i II stopnia. Nauczyciel mianowany. Organizator i wykładowca ogólnopolskich kursów saksofonowych, razem z Dorotą Samsel, Jean-Yves’em Fourmeau, Dominikiem Tassotem i Fabrice’em Morettim.</dd>
+              </div>
+              <div>
+                <dt>Na scenie</dt>
+                <dd>Filharmonia Podlaska, Big Band Włodka Pawlika, teatry, między innymi Theaterhaus Gessnerallee w Zurychu. Grał pod batutą Szymona Kawalli, Mirosława Jacka Błaszczyka i Jerzego Maksymiuka.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+        <article class="person person--second" aria-labelledby="p-jw">
+          <figure class="person__photo">
+            <img src="https://akademiasaksofonu.pl/images/portfolio/julia.jpeg" alt="Portret Julii Wronowskiej" loading="lazy" decoding="async" data-photo />
+          </figure>
+          <div class="person__body">
+            <h3 class="person__name" id="p-jw">Julia Wronowska</h3>
+            <p class="person__role">Asystentka w Akademii Saksofonu od marca 2025 roku.</p>
+            <p>Gra na saksofonie od 2011 roku. Skończyła Miejską Szkołę Artystyczną I stopnia w Mińsku Mazowieckim i Szkołę Muzyczną II stopnia w Sulejówku, w klasie saksofonu Tomasza Grabskiego. Równolegle uczyła się gry na fortepianie i teorii muzyki.</p>
+            <p>Grała z big bandami i orkiestrami w projektach o bardzo różnej stylistyce. Łączy klasyczne podstawy z otwartością na nowe brzmienia, interesuje się improwizacją i współczesnymi formami ekspresji saksofonowej. Do pracy nad perfekcją motywuje ją między innymi film „Whiplash”.</p>
+          </div>
+        </article>
+        <div class="lineage" aria-labelledby="lineage-title">
+          <div class="lineage__head">
+            <h3 class="h3" id="lineage-title">Mistrz i uczeń</h3>
+            <p>Najstarsza metoda nauczania, skuteczna od pokoleń: mistrz i uczeń, który być może sam zostanie mistrzem.</p>
+          </div>
+          <ol class="lineage__chain" data-lineage>
+            <li><span class="lineage__name">Marcel Mule<br />Daniel Deffayet</span><span class="lineage__note">francuska szkoła saksofonowa</span></li>
+            <li><span class="lineage__name">Hubert Prati</span><span class="lineage__note">uczeń Mule’a i Deffayeta</span></li>
+            <li><span class="lineage__name">Tomek Grabski</span><span class="lineage__note">złoty medal w klasie Pratiego</span></li>
+            <li><span class="lineage__name">Julia Wronowska</span><span class="lineage__note">w klasie Tomasza Grabskiego</span></li>
+            <li class="lineage__you"><span class="lineage__name">Ty</span><span class="lineage__note">od pierwszej lekcji</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ IMPROWIZACJA ============ -->
+      <section class="jazz" id="improwizacja" data-shot="jazz" aria-labelledby="jazz-title">
+        <h2 class="jazz__title" id="jazz-title" data-improv>Improwizacja</h2>
+        <div class="jazz__copy">
+          <p class="lead">Poziom zaawansowany: muzyka rozrywkowa i jazz.</p>
+          <p>Organizujemy seminaria i warsztaty z improwizacji jazzowej i rozrywkowej. Terminy ogłaszamy na <a class="link" href="https://facebook.com/akademiasaksofonu" rel="noopener" target="_blank">Facebooku</a> i <a class="link" href="https://www.instagram.com/akademia_saksofonu/" rel="noopener" target="_blank">Instagramie</a>. Zajęcia regularne zależą od lokalizacji, więc zapytaj nas o nie.</p>
+          <p>Na tę ścieżkę zapraszamy po przesłuchaniu. To nie egzamin, tylko sprawdzenie poziomu: gamy durowe i molowe z pasażami i tercjami, etiuda oraz dwa standardy, na przykład prosty blues i utwór funkowy, piosenka albo swing.</p>
+          <p>Dorośli, dla których saksofon ma być pasją, mogą od razu zacząć od muzyki rozrywkowej. Dzieci zwykle zaczynają klasycznie i z czasem mogą zmienić profil na jazzowy.</p>
+          <button class="cta" type="button" data-solo aria-pressed="false">Posłuchaj improwizacji</button>
+        </div>
+      </section>
+
+      <!-- ============ INSTRUMENT ============ -->
+      <section class="parts" id="instrument" aria-labelledby="parts-title">
+        <div class="parts__block parts__block--intro" data-shot="parts0">
+          <h2 class="h2" id="parts-title">Instrument</h2>
+          <p class="lead">Kupowanie saksofonu bez konsultacji z zawodowym muzykiem to kupowanie kota w worku. Tyle że drożej. Zanim kupisz, zapytaj: doradzamy bezpłatnie.</p>
+        </div>
+        <div class="parts__block" data-shot="parts1">
+          <h3 class="h3">Jaki saksofon</h3>
+          <p>Do nauki najlepszy jest saksofon altowy. Najmłodszym, w wieku 7–8 lat, polecamy sopran w kształcie fajki. Tenor tylko wyjątkowo, dla dorosłych słusznego wzrostu, bo zużywa dużo więcej powietrza niż alt.</p>
+          <p>Bardzo dobry, mało używany alt do nauki kosztuje około 3000–4000 zł. Taki instrument łatwo odsprzedać, jeśli zmienisz zdanie. Tani nie znaczy dobry.</p>
+          <p class="models"><span>Nowe:</span> Yamaha YAS 280, YAS 480.<br /><span>Używane:</span> Yamaha YAS 23, 25, 32, 275, 280.<br /><span>Wyższa półka:</span> Yamaha, Yanagisawa, Henri Selmer Paris, Buffet Crampon.</p>
+          <p>Używany saksofon trzeba sprawdzić. Dla uczniów Akademii robimy to bezpłatnie, dla pozostałych saksofonistów kosztuje to 150 zł.</p>
+        </div>
+        <div class="parts__block" data-shot="parts2">
+          <h3 class="h3">Ustnik, stroik, maszynka</h3>
+          <p>Na pierwsze lekcje wystarczy fabryczny ustnik Yamaha 4C, który jest w komplecie z saksofonem. Później warto przejść na jeden z tych:</p>
+          <ul class="list-plain">
+            <li>Vandoren AL3, rozsądny wybór ekonomiczny</li>
+            <li>Vandoren AP3, nowoczesny, świetny do nauki</li>
+            <li>Henri Selmer Paris Concept, znakomity</li>
+            <li>Henri Selmer Paris Claude Delangle, Ferrari wśród ustników</li>
+          </ul>
+          <p>Stroiki: Vandoren, twardość 1 dla małych dzieci, 1,5 dla starszych, 2 dla dorosłych. Na ustnik przezroczysta nalepka Vandoren 0,35 mm.</p>
+        </div>
+        <div class="parts__block" data-shot="parts3">
+          <h3 class="h3">Trzymanie, serwis i reszta</h3>
+          <p>Saksofon jest ciężki. Pasek zawieszony na szyi młodego saksofonisty to bardzo zły pomysł. Lepiej sprawdzają się saxholder Jazzlab albo szelki BG Franck Bichon.</p>
+          <p>Używany instrument zwykle wymaga korekty albo remontu. Korzystamy ze sprawdzonych serwisów: Mariusz Stec w Siedlcach i Bronisław Zawaliński w Warszawie. Hasło „Grabek” bywa przydatne.</p>
+          <p>Do domu: blaszany pulpit z regulacją wysokości i kąta, głośny metronom albo aplikacja The Metronome by Soundbrenner. Podręcznik: Saxotempo vol. 1 Jean-Yves’a Fourmeau.</p>
+        </div>
+      </section>
+
+      <!-- ============ CENNIK I ADRESY ============ -->
+      <section class="venue" id="cennik" data-opaque data-shot="dark" aria-labelledby="venue-title">
+        <div class="venue__price">
+          <h2 class="visually-hidden" id="venue-title">Cennik i adresy</h2>
+          <p class="price"><span class="price__num" data-price>170</span><span class="price__cur">zł</span></p>
+          <p class="price__unit">za 60-minutową lekcję, w obu miejscach</p>
+          <a class="stub" href="#lekcja-probna">
+            <span class="stub__a">Lekcja próbna</span>
+            <span class="stub__b">0 zł</span>
+          </a>
+        </div>
+        <div class="venue__map">
+          <svg class="map" data-map viewBox="0 0 600 600" role="img" aria-labelledby="map-title">
+            <title id="map-title">Schematyczna mapa Warszawy z dwoma miejscami Akademii: Bemowo na zachodzie i Ursynów na południu</title>
+            <g class="map__grid"></g>
+            <path class="map__river" data-river d="" />
+            <g class="map__places"></g>
+          </svg>
+          <ul class="places">
+            <li>
+              <h3>Bemowo</h3>
+              <p>ul. Waldorffa 34</p>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Waldorffa+34+Warszawa" target="_blank" rel="noopener">Pokaż na mapie</a>
+            </li>
+            <li>
+              <h3>Ursynów</h3>
+              <p>ul. Koński Jar 6</p>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Ko%C5%84ski+Jar+6+Warszawa" target="_blank" rel="noopener">Pokaż na mapie</a>
+            </li>
+          </ul>
+        </div>
+        <div class="venue__more">
+          <details class="fold">
+            <summary>Regulamin opłat</summary>
+            <ul class="list-plain">
+              <li>Opłaty za zajęcia odwołane z powodu świąt państwowych i religijnych oraz dni ustawowo wolnych od pracy nie są zwracane.</li>
+              <li>Jedną lekcję w miesiącu możesz bezpłatnie przełożyć, na przykład z powodu wolnego dnia, święta albo choroby.</li>
+              <li>Lekcja odwołana w tym samym dniu nie jest przekładana ani odrabiana, a jej koszt nie jest zwracany.</li>
+              <li>Za lekcje pojedyncze płacisz po każdej lekcji.</li>
+              <li>Jeśli mieszkasz daleko albo często wyjeżdżasz, możesz uczyć się nieregularnie, w trybie lekcji pojedynczych. Termin ustalamy wtedy za każdym razem.</li>
+            </ul>
+          </details>
+          <div class="venue__cols">
+            <div>
+              <h3 class="h4">Spoza Warszawy</h3>
+              <p>Współpracujemy z doświadczonymi nauczycielami z całej Polski. Zadzwoń i sprawdź, czy jest ktoś w Twojej okolicy. Osobom z małych miejscowości proponujemy naukę online, połączoną ze spotkaniem z nauczycielem raz na miesiąc lub dwa.</p>
+            </div>
+            <div>
+              <h3 class="h4">Egzaminy ABRSM</h3>
+              <p>Przygotowujemy do egzaminów brytyjskiej instytucji ABRSM, honorowanych na całym świecie. Dla chętnych.</p>
+            </div>
+            <div>
+              <h3 class="h4">Społeczność</h3>
+              <p>Na naszym <a class="link" href="https://discord.com/channels/1137046228534841344/1169989181905305681/1169991858638819420" target="_blank" rel="noopener">kanale Discord</a> uczniowie i muzycy zadają pytania, dzielą się muzyką i rozmawiają na luzie. Są tam też materiały dla uczniów i dla wszystkich.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PYTANIA ============ -->
+      <section class="faq" id="pytania" data-opaque data-shot="dark" aria-labelledby="faq-title">
+        <h2 class="h2" id="faq-title">Pytania z sali</h2>
+        <div class="faq__list">
+          <details class="qa">
+            <summary>Od jakiego wieku można zacząć?</summary>
+            <div class="qa__a"><p>Od około 7–8 lat. Warunkiem są stałe przednie zęby, górne i dolne, słuch muzyczny, poczucie rytmu i przede wszystkim chęć grania. Górnej granicy wieku nie ma, wyznacza ją tylko zdrowie. Krótko: uczyć się może każdy, kto ma zdrowie, słuch i zapał.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Nigdy nie grałem na żadnym instrumencie. Czy to problem?</summary>
+            <div class="qa__a"><p>Wręcz przeciwnie, początkujący są u nas szczególnie mile widziani. Nie mają złych nawyków ani zbędnych napięć. Dostają osobne ćwiczenia i materiały, nastawione na prawidłowe, zgodne z fizjologią nawyki, a od pierwszej lekcji liczy się radość grania. Szczególnie zapraszamy dorosłych, którzy myślą, że jest już za późno.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Ile trzeba ćwiczyć?</summary>
+            <div class="qa__a"><p>Codziennie mniej więcej tyle, ile tygodniowo trwają lekcje. Przy jednej godzinnej lekcji w tygodniu to około godziny dziennie, choć przez pierwsze dwa, trzy miesiące wystarczy 40–45 minut. Najważniejsza jest regularność: lepiej ćwiczyć codziennie krócej niż dwa razy w tygodniu bardzo długo.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Czy do saksofonu trzeba mieć mocne płuca?</summary>
+            <div class="qa__a"><p>To mit. Adolphe Sax zbudował saksofon zgodnie z fizjologią człowieka. To instrument dla zwykłych ludzi, dzieci i dorosłych, nie tylko dla sportowców. Prawidłowa gra uelastycznia płuca, a jeden z naszych dorosłych uczniów rzucił nawet palenie.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Nie mam saksofonu. Czy mogę zacząć?</summary>
+            <div class="qa__a"><p>Tak, ale z zakupem się wstrzymaj, dopóki nie porozmawiamy. Doradzamy bezpłatnie i pomagamy kupić dobry instrument w rozsądnej cenie. Do ćwiczeń w domu saksofon jest potrzebny, więc jeśli nie chcesz go od razu kupować, możesz wypożyczyć go od osoby prywatnej albo w wypożyczalni.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Nie chcemy, żeby nasze dziecko było forsowane.</summary>
+            <div class="qa__a"><p>Bez obaw. Naszym celem jest pomóc dziecku odkryć pasję. Obserwujemy, jaką muzykę lubi i w czym czuje się dobrze, i układamy osobisty plan rozwoju. Do występów zachęcamy, ale to zawsze wolny wybór ucznia. I jedno ważne: jeśli dziecko nie chce grać, nie zmuszajcie go.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Czy są egzaminy wstępne?</summary>
+            <div class="qa__a"><p>Nie. Na lekcji próbnej sprawdzamy tylko predyspozycje do gry na saksofonie, co trwa około trzech minut. Przesłuchanie obowiązuje jedynie na ścieżce jazzowej i rozrywkowej, i też nie jest egzaminem, tylko sprawdzeniem poziomu.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Co daje dziecku nauka gry?</summary>
+            <div class="qa__a"><p>To samo co nauka gry na każdym instrumencie: kreatywność, pewność siebie, koncentrację, dyscyplinę, wyobraźnię i wytrwałość. A do tego coś coraz rzadszego: spotkanie z drugim człowiekiem, z dala od ekranu, i wspólne granie dobrej muzyki.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ LEKCJA PRÓBNA ============ -->
+      <section class="book" id="lekcja-probna" data-opaque data-shot="dark" aria-labelledby="book-title">
+        <div class="curtain" aria-hidden="true"><span class="curtain__light"></span></div>
+        <div class="book__inner">
+          <div class="book__copy">
+            <h2 class="book__title" id="book-title">Pierwsza lekcja jest na nas.</h2>
+            <p class="lead">Poznamy się, zagrasz pierwsze dźwięki i dowiesz się wszystkiego o sprzęcie, kosztach i zasadach nauki. Najszybciej umówisz się przez telefon.</p>
+            <a class="phone" href="tel:+48793230220" data-magnetic><span class="phone__label">Zadzwoń</span><span class="phone__num">+48 793 230 220</span></a>
+            <p class="book__mail">Albo napisz: <a class="link" href="mailto:kontakt@akademiasaksofonu.pl">kontakt@akademiasaksofonu.pl</a></p>
+          </div>
+          <form class="ticket" data-ticket novalidate aria-labelledby="ticket-title">
+            <div class="ticket__head">
+              <h3 class="ticket__title" id="ticket-title">Zgłoszenie na lekcję próbną</h3>
+              <p class="ticket__price">Wstęp wolny</p>
+            </div>
+            <fieldset class="seg">
+              <legend>Kto będzie grać?</legend>
+              <label><input type="radio" name="kto" value="ja" checked /><span>Ja</span></label>
+              <label><input type="radio" name="kto" value="dziecko" /><span>Moje dziecko</span></label>
+            </fieldset>
+            <fieldset class="seg">
+              <legend>Doświadczenie</legend>
+              <label><input type="radio" name="poziom" value="od zera" checked /><span>Zaczynam od zera</span></label>
+              <label><input type="radio" name="poziom" value="już gram" /><span>Już gram</span></label>
+            </fieldset>
+            <fieldset class="seg">
+              <legend>Gdzie?</legend>
+              <label><input type="radio" name="gdzie" value="Bemowo" checked /><span>Bemowo</span></label>
+              <label><input type="radio" name="gdzie" value="Ursynów" /><span>Ursynów</span></label>
+              <label><input type="radio" name="gdzie" value="spoza Warszawy" /><span>Spoza Warszawy</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="f-name">Imię</label>
+              <input id="f-name" name="imie" type="text" autocomplete="given-name" required aria-describedby="f-name-err" />
+              <p class="field__err" id="f-name-err" data-err hidden>Wpisz imię, żebyśmy wiedzieli, jak się do Ciebie zwracać.</p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Telefon <span class="opt">(opcjonalnie)</span></label>
+              <input id="f-phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+            <p class="ticket__advice" data-advice aria-live="polite"></p>
+            <button class="cta cta--full" type="submit">Przygotuj wiadomość e-mail</button>
+            <p class="ticket__note" data-ticket-note>Otworzy się Twój program pocztowy z gotową wiadomością do Akademii. Nic nie wysyłamy bez Ciebie.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot" data-shot="dark" data-opaque>
+      <p class="foot__mark" aria-hidden="true">Akademia Saksofonu</p>
+      <div class="foot__cols">
+        <div>
+          <h2 class="h4">Kontakt</h2>
+          <p><a class="link" href="tel:+48793230220">+48 793 230 220</a><br /><a class="link" href="mailto:kontakt@akademiasaksofonu.pl">kontakt@akademiasaksofonu.pl</a></p>
+        </div>
+        <div>
+          <h2 class="h4">Miejsca</h2>
+          <p>ul. Waldorffa 34, Bemowo<br />ul. Koński Jar 6, Ursynów<br />Warszawa</p>
+        </div>
+        <div>
+          <h2 class="h4">Społeczność</h2>
+          <p><a class="link" href="https://facebook.com/akademiasaksofonu" target="_blank" rel="noopener">Facebook</a><br /><a class="link" href="https://www.instagram.com/akademia_saksofonu/" target="_blank" rel="noopener">Instagram</a><br /><a class="link" href="https://discord.com/channels/1137046228534841344/1169989181905305681/1169991858638819420" target="_blank" rel="noopener">Discord</a></p>
+        </div>
+        <div>
+          <h2 class="h4">Dokumenty</h2>
+          <p><a class="link" href="https://akademiasaksofonu.pl/regulamin" target="_blank" rel="noopener">Regulamin</a><br /><a class="link" href="https://akademiasaksofonu.pl/polityka-prywatnosci" target="_blank" rel="noopener">Polityka prywatności</a><br /><a class="link" href="https://akademiasaksofonu.pl/cookies" target="_blank" rel="noopener">Cookies</a></p>
+        </div>
+      </div>
+      <p class="foot__note">Każdy dźwięk na tej stronie powstaje na żywo w Twojej przeglądarce, a saksofon jest modelem 3D zbudowanym od zera.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
